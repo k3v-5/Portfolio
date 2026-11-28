@@ -20,11 +20,11 @@
 export const PROJECTS_DATA = [
   {
     id: 8,
-    image: "/images/projects/ianimation/preview-s8.webp",
+    image: "/images/projects/ianimation/preview-engine-demo.webp",
     tagIds: ["all", "ai", "gameDev"],
     gitUrl: "https://github.com/k3v-5/IANIMATION",
     previewUrl: null,
-    videoDemo: "/video/ianimation-demo.mp4",
+    videoDemo: "/video/ianimation-engine-demo.mp4",
     fit: "cover",
   },
   {
