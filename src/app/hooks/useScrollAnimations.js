@@ -36,6 +36,9 @@ export function useScrollAnimations({
       ...defaultLenisOptions,
       ...(lenisOptions || {}),
     });
+    if (typeof window !== "undefined") {
+      window.__lenis = lenis;
+    }
     lenis.on("scroll", ScrollTrigger.update);
 
     const updateLenis = (time) => {
@@ -251,6 +254,9 @@ export function useScrollAnimations({
       clearTimeout(tRefresh1);
       clearTimeout(tRefresh2);
       clearTimeout(snapTimeout);
+      if (typeof window !== "undefined" && window.__lenis === lenis) {
+        delete window.__lenis;
+      }
       lenis.destroy();
     };
   }, [containerRef, revealCards, scrub, snapSections, pathStart, pathEnd, lenisOptions]);

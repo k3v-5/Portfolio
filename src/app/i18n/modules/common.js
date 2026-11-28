@@ -37,9 +37,9 @@ export const commonTranslations = {
       otherOptions: "// You could also try some other options:",
     },
     cvModal: {
-      badge: "CURRICULUM VITAE // OFFICIAL RESUME",
-      title: "Curriculum Vitae",
-      subtitle: "Official single-page resume available for review and direct download.",
+      badge: "RESUME",
+      title: "Resume",
+      subtitle: "Available for review and direct download.",
       actions: {
         downloadPdf: "Download PDF",
         openPdf: "Open in Tab",
@@ -53,7 +53,6 @@ export const commonTranslations = {
         projects: "SELECTED PROJECTS",
         skills: "TECHNICAL SKILLS",
       },
-      atsNotice: "Official 1-page layout calibrated for technical review.",
     },
     privacy: {
       backToHome: "// BACK_TO_HOME",
@@ -210,9 +209,9 @@ export const commonTranslations = {
       otherOptions: "// También puedes probar otras opciones:",
     },
     cvModal: {
-      badge: "CURRICULUM VITAE // VERSIÓN OFICIAL",
+      badge: "CURRICULUM VITAE",
       title: "Curriculum Vitae",
-      subtitle: "Versión oficial de una página para visualización y descarga directa.",
+      subtitle: "Disponible para visualización y descarga directa.",
       actions: {
         downloadPdf: "Descargar PDF",
         openPdf: "Abrir en Pestaña",
@@ -226,7 +225,6 @@ export const commonTranslations = {
         projects: "PROYECTOS SELECCIONADOS",
         skills: "HABILIDADES TÉCNICAS",
       },
-      atsNotice: "Formato oficial de 1 página para lectura y revisión técnica ágil.",
     },
     privacy: {
       backToHome: "// VOLVER_AL_INICIO",

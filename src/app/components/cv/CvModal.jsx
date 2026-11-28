@@ -6,7 +6,6 @@ import {
   ArrowTopRightOnSquareIcon,
   ClipboardDocumentCheckIcon,
   ClipboardDocumentIcon,
-  SparklesIcon,
 } from "@heroicons/react/24/outline";
 import OxfordCvView from "./OxfordCvView";
 import cvData from "../../data/cvData";
@@ -23,20 +22,26 @@ export default function CvModal({ isOpen, onClose }) {
     setCvLang(siteLang);
   }, [siteLang]);
 
-  // Lock scroll when open & handle Escape
+  // Lock background scroll (including Lenis smooth scroll) when open & handle Escape
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
+      window.__lenis?.stop();
       const handleKeyDown = (e) => {
         if (e.key === "Escape") onClose();
       };
       window.addEventListener("keydown", handleKeyDown);
       return () => {
-        document.body.style.overflow = "unset";
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+        window.__lenis?.start();
         window.removeEventListener("keydown", handleKeyDown);
       };
     } else {
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
+      window.__lenis?.start();
     }
   }, [isOpen, onClose]);
 
@@ -57,6 +62,9 @@ export default function CvModal({ isOpen, onClose }) {
     <div
       role="dialog"
       aria-modal="true"
+      data-lenis-prevent
+      data-lenis-prevent-wheel
+      data-lenis-prevent-touch
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
     >
@@ -72,9 +80,7 @@ export default function CvModal({ isOpen, onClose }) {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
             </span>
             <p className="font-mono text-[10px] text-purple-400 font-bold tracking-widest uppercase">
-              {cvLang === "es"
-                ? "CURRICULUM VITAE // VERSIÓN OFICIAL"
-                : "RESUME // OFFICIAL VERSION"}
+              {cvLang === "es" ? "CURRICULUM VITAE" : "RESUME"}
             </p>
           </div>
 
@@ -160,24 +166,14 @@ export default function CvModal({ isOpen, onClose }) {
         </div>
 
         {/* MODAL BODY (SCROLLABLE OXFORD PAPER PREVIEW) */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-950/70 flex justify-center">
-          <div className="w-full max-w-[850px] transition-all">
+        <div
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-8 bg-slate-950/70 flex items-start justify-center"
+        >
+          <div className="w-full max-w-[850px] pb-4 transition-all">
             <OxfordCvView profile="fullstack" lang={cvLang} />
-
-            {/* Explanatory Footer */}
-            <div className="mt-6 mb-2 flex items-center justify-between text-slate-500 text-[11px] font-mono px-2">
-              <span className="flex items-center gap-1.5">
-                <SparklesIcon className="w-3.5 h-3.5 text-purple-400" />
-                <span>
-                  {cvLang === "es"
-                    ? "Versión oficial de 1 página para lectura y revisión ágil."
-                    : "Official 1-page layout calibrated for technical review."}
-                </span>
-              </span>
-              <span className="opacity-60 hidden sm:inline">
-                {pdfDownloadName}
-              </span>
-            </div>
           </div>
         </div>
       </div>

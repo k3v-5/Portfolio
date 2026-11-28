@@ -43,7 +43,7 @@ export const projectsTranslations = {
         title: "N8Effect",
         badge: "Modular Audio Engine · VST3 & Rust SIMD",
         previewLabel: "Demo & Repo",
-        audioDemoLabel: "A/B Demo (Dry → Wet Morph)",
+        audioDemoLabel: "Audio Demo",
         audioFallbackNote: "Place audio file in public/audio",
         description:
           "I designed and engineered a modular VST3/CLAP audio plugin and standalone engine in C++20, JUCE, and Rust SIMD with dual Modular DAG and 500-Series Rack views. I built 83 DSP processors (FDN reverb, binaural 3D spatial panning, granular clouds, OTT multiband dynamics, and tape saturation), 68 factory presets, real-time FFT/3D Radar visualizers, and zero-allocation lock-free scene morphing.",
@@ -105,7 +105,7 @@ export const projectsTranslations = {
         title: "N8Effect",
         badge: "Motor de Audio Modular · VST3 & Rust SIMD",
         previewLabel: "Demo & Repo",
-        audioDemoLabel: "Demostración A/B (Dry → Wet Morph)",
+        audioDemoLabel: "Demo de Audio",
         audioFallbackNote: "Coloca tu archivo de audio en public/audio",
         description:
           "Diseñé y programé un plugin VST3/CLAP y motor standalone en C++20, JUCE y Rust SIMD con vista dual de grafo modular (DAG) y rack analógico serie 500. Implementé 83 procesadores DSP (reverberación FDN, paneo 3D binaural, nubes granulares, dinámica multibanda OTT y saturación de cinta), 68 presets de fábrica, visualizadores FFT/Radar 3D en tiempo real y morphing continuo lock-free sin asignaciones de memoria.",

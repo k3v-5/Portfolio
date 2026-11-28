@@ -21,8 +21,8 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="min-h-0 py-12 lg:py-20 relative z-10">
       <div className="container mx-auto px-6 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          <div className="lg:col-span-7 content-card reveal-card w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 xl:col-span-6 content-card reveal-card w-full">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
               <div>
                 <p className="font-mono text-[10px] text-purple-600 dark:text-purple-400 font-bold mb-3 tracking-widest uppercase">
@@ -97,11 +97,13 @@ export default function SkillsSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 flex justify-center items-center">
+          <div className="lg:col-span-5 xl:col-span-6 flex justify-center items-center">
             <SectionVisual
               src="/images/img_algorithmic_core_wb.webp"
               alt="The Algorithmic Core - Skills visual"
               direction="right"
+              size="large"
+              className="lg:scale-110 xl:scale-105"
             />
           </div>
         </div>

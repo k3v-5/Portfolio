@@ -131,8 +131,8 @@ export default function CvPage() {
       {/* FOOTER */}
       <footer className="max-w-[850px] mx-auto mt-8 pt-4 border-t border-slate-800 text-center text-[10px] font-mono text-slate-500 uppercase tracking-widest print:hidden">
         {lang === "es"
-          ? "Curriculum Vitae Oficial // Kevin Garrido"
-          : "Official Resume // Kevin Garrido"}
+          ? "Curriculum Vitae // Kevin Garrido"
+          : "Resume // Kevin Garrido"}
       </footer>
     </div>
   );
